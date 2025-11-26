@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>DSA Підпис та Перевірка</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="title-wrap">
+      <h1>Алгоритм DSA — Генерація та Перевірка Підпису</h1>
+    </div>
+    <p class="subtitle">Введіть всі значення вручну. Ліва панель — підписування, права — перевірка.</p>
+  </div>
+
+  <div class="main-grid">
+    <div class="panel-grid">
+      <!-- Left: Signing -->
+      <div class="panel" id="signPanel">
+        <h2>Підписування</h2>
+        <div class="form">
+          <label>p (просте число)
+            <input id="p" type="number" />
+          </label>
+          <label>q (простий дільник p−1)
+            <input id="q" type="number" />
+          </label>
+          <label>g
+            <input id="g" type="number" />
+          </label>
+          <label>x (особистий ключ)
+            <input id="x" type="number" />
+          </label>
+          <label>k (одноразове число)
+            <input id="k" type="number" />
+          </label>
+          <label>Повідомлення M
+            <input id="msg" type="text" />
+          </label>
+        </div>
+        <button onclick="signDSA()">Підписати</button>
+        <div class="output" id="signOut"></div>
+      </div>
+
+      <!-- Right: Verification -->
+      <div class="panel" id="verifyPanel">
+        <h2>Перевірка</h2>
+        <div class="form">
+          <label>p
+            <input id="vp" type="number" />
+          </label>
+          <label>q
+            <input id="vq" type="number" />
+          </label>
+          <label>g
+            <input id="vg" type="number" />
+          </label>
+          <label>Y (відкритий ключ)
+            <input id="vY" type="number" />
+          </label>
+          <label>Повідомлення M
+            <input id="vmsg" type="text" />
+          </label>
+          <label>r
+            <input id="vr" type="number" />
+          </label>
+          <label>s
+            <input id="vs" type="number" />
+          </label>
+        </div>
+        <button onclick="verifyDSA()">Перевірити</button>
+        <div class="output" id="verifyOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
